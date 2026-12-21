@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Metric View Playground</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="window.css">
+  <script defer src="engine.js"></script>
+  <script defer src="dictionary.js"></script>
+  <script defer src="model.js?v=3"></script>
+  <script defer src="window-model.js"></script>
+  <script defer src="window-lab.js?v=2"></script>
+  <script defer src="app.js?v=3"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <div class="brand"><img src="mark.svg" width="38" height="38" alt="">Metric View&nbsp;<span>Playground</span></div>
+    <nav aria-label="작업 공간" id="tabs"></nav>
+    <div class="tools" id="tools"></div>
+  </div></header>
+  <main class="wrap" id="app"><noscript>이 도구는 JavaScript가 필요합니다.</noscript></main>
+  <dialog id="popup" aria-labelledby="dialogTitle"></dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>

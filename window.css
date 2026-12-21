@@ -1,0 +1,135 @@
+/* Window lab: the outlined period is the output row, the blue bars are its inputs. */
+.winLab {--orange:#bd560a;--gold:#f29a37}
+.winJump {margin:0 8px 8px 0}
+.winMobileResult {display:none}
+.winPresets,.winRange,.winSizes,.winLegend,.winNumbers,.winField>div:first-child {display:flex;align-items:center}
+.winPresets {gap:9px;margin-bottom:18px}
+.winPresets button,.winRange button,.winSizes button {border:1px solid var(--rule);background:white;color:#53617b;font-size:14px;font-weight:600;border-radius:9px;min-height:38px;padding:7px 14px}
+.winPresets button {font-size:15px;padding:9px 19px;min-height:42px}
+.winPresets button:hover,.winRange button:hover,.winSizes button:hover {border-color:#7094fd;color:#2252ca}
+.winRange .on,.winSizes .on {color:#164bdc;background:#edf3ff;border-color:#83a3ff}
+.winPresets .on,.winPresets .on:hover {background:var(--blue);border-color:var(--blue);color:white;box-shadow:0 3px 6px #1242ca18}
+.winGrid {display:grid;grid-template-columns:minmax(370px,1fr) minmax(0,1.65fr);gap:20px;align-items:start}
+@media(min-width:961px) {
+  .winGrid {grid-template-areas:"settings chart" "code comparison"}
+  .winSettings {grid-area:settings}
+  .winStory {grid-area:chart}
+  .winCode {grid-area:code}
+  .winCompare {grid-area:comparison}
+}
+.winStory,.winSettings {align-self:stretch;display:flex;flex-direction:column}
+.winPlot {padding:18px 24px;flex:1;display:flex;flex-direction:column;justify-content:center;gap:13px}
+.winLegend {gap:18px;color:var(--dim);font-size:13px}
+.winLegend span:first-child {margin-right:auto}
+.winLegend i {width:11px;height:11px;border-radius:3px;background:#4173fb;display:inline-block;margin-right:6px;vertical-align:-1px}
+.winLegend span:last-child i {border:2px solid var(--gold);background:#fff7e9}
+.winBars {display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:6px}
+.winBar {color:#62728c;flex-direction:column;gap:7px;border:2px solid transparent;border-radius:10px;padding:7px 0 9px;font-size:15px;position:relative}
+.winBar:hover {background:#f4f7fc;border-color:#bfd1ff}
+.winBar.inside {color:#204ec4;background:#eff5ff}
+.winBar.anchor {border-color:var(--gold)}
+.winBar.target {border:2px dashed #6892fb}
+.winFlag {display:block;min-height:20px;line-height:20px;font-size:12px;font-weight:650;padding:0 8px;border-radius:10px}
+.anchor .winFlag {background:#ffebce;color:var(--orange)}
+.winColumn {position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:clamp(96px,14vh,165px);width:100%;margin-top:24px;border-bottom:1px solid #d2dcee}
+.winColumn b {font-size:17px;margin-bottom:5px;font-variant-numeric:tabular-nums}
+.winColumn i {width:min(54%,56px);flex:none;border-radius:6px 6px 0 0;background:#cdd8ed}
+.inside .winColumn i {background:linear-gradient(180deg,#749bff,#285df3)}
+.winDate {font-size:15px;font-weight:600}
+.many .winBar {padding:3px 0;gap:2px}
+.many .winColumn {height:34px;margin-top:20px}
+.many .winColumn b,.many .winDate {font-size:13px}
+.many .winColumn b {margin-bottom:2px}
+.many.winPlot {gap:6px;padding-block:10px}
+.winReadout {margin:0 24px 22px;border:1px solid #dbe5fc;border-radius:13px;overflow:hidden}
+.winNumbers {padding:16px 8px;gap:8px;text-align:center;background:linear-gradient(105deg,#f8faff,#edf4ff)}
+.winNumbers>div {flex:1;min-width:0}
+.winNumbers span {font-size:14px;color:#56657f;font-weight:550}
+.winNumbers strong {display:block;font-size:clamp(22px,2vw,32px);margin-top:5px;font-variant-numeric:tabular-nums}
+.winNumbers svg {color:#99acd1}
+.winNumbers div:last-child strong {color:#2154de}
+.winMath {border-top:1px solid #dbe5fc;padding:15px 20px;line-height:1.5}
+.winMath b {font-size:17px;font-variant-numeric:tabular-nums}
+.winHint {font-size:14px;color:#566780;margin-top:7px;line-height:1.55}
+.winField {padding:15px 22px;flex:1}
+.winField+.winField {border-top:1px solid #edf0f6}
+.winField>div:first-child {gap:9px;margin-bottom:10px;font-size:15px}
+.winField code {color:#6942bd;font-size:13px}
+.winField .seg {max-width:100%;flex-wrap:wrap}
+.winField .seg button {font-size:14px}
+.winRange,.winSizes {gap:6px;flex-wrap:wrap}
+.winSizes {margin-top:8px}
+.winRange button,.winSizes button {padding:6px 10px;min-height:34px;font-size:13px}
+.winCompare th,.winCompare td {width:33.33%;padding:11px 22px}
+.winCompare td button {font-weight:600}
+.winCompare td button:hover {color:var(--blue);text-decoration:underline}
+.winCompare td:first-child {border-left:4px solid transparent}
+.winCompare .chosen td:first-child {border-left-color:var(--gold)}
+.winCode pre {background:white;padding:16px 22px;font-size:14px;line-height:1.56;white-space:pre-wrap}
+.winCode small {display:block;padding:0 22px 18px;line-height:1.5}
+.winSource {display:block;margin:15px 0}
+@media(max-height:820px) and (min-width:961px) {
+  .winField {padding:10px 17px}
+  .winField>div:first-child {margin-bottom:6px}
+  .winHint {margin-top:5px;font-size:13px}
+  .winPresets {margin-bottom:12px}
+  .winPlot {padding:12px 18px;gap:6px}
+  .winReadout {margin:0 18px 14px}
+  .winMath,.winNumbers {padding-block:11px}
+}
+@media(min-width:761px) and (max-width:1260px) {
+  nav {gap:5px;position:static;transform:none}
+  nav button {font-size:14px;gap:6px;padding:0 7px}
+  .winGrid {gap:14px;grid-template-columns:minmax(340px,1fr) minmax(0,1.3fr)}
+  .winField {padding:12px 15px}
+  .winRange button {padding:5px 8px}
+  .winField .seg button {padding-inline:8px}
+  .winPlot {padding-inline:14px}
+  .winReadout {margin-inline:14px}
+}
+@media(max-width:960px) {
+  .winGrid {grid-template-columns:minmax(0,1fr);gap:14px}
+  .winSettings {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:clip}
+  .winMobileResult {position:sticky;top:0;z-index:1;display:flex;grid-column:1/-1;justify-content:center;align-items:center;gap:10px;padding:12px 5px;color:#365782;background:#edf4ff;font-size:14px}
+  .winMobileResult b {color:#2154de}
+  .winSettings .panelHead {grid-column:1/-1}
+  .winField {border-top:1px solid var(--rule)}
+  .winField .seg button,.winRange button,.winSizes button,.winPresets button,.winCompare td button {min-height:44px}
+}
+@media(max-width:760px) {
+  .winLab .heading {display:grid;grid-template-columns:1fr auto;align-items:start;gap:8px}
+  .winLab .context p {margin-bottom:0}
+  .winLab .heading .button {font-size:13px;padding-inline:8px;gap:4px}
+  .winPresets {display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+  .winPresets button {font-size:14px;padding:6px}
+  .winPlot {padding:10px 9px;gap:8px}
+  .winLegend {gap:8px;font-size:12px}
+  .winLegend i {margin-right:3px}
+  .winBars {gap:2px}
+  .winBar {padding:4px 0;gap:3px}
+  .winColumn {height:82px;margin-top:19px}
+  .winColumn b {font-size:14px}
+  .winFlag {font-size:11px;padding:0 3px}
+  .winDate,.many .winDate {font-size:12px}
+  .winStory .link {font-size:12px}
+  .winReadout {margin:0 9px 10px}
+  .winNumbers {padding:10px 4px;gap:1px}
+  .winNumbers span {font-size:12px;display:block}
+  .winNumbers strong {font-size:20px}
+  .winMath {padding:11px}
+  .winMath b {font-size:15px}
+  .winHint {font-size:13px}
+  .winSettings {display:flex}
+  .winField {padding:13px}
+  .winField>div:first-child {flex-wrap:wrap}
+  .winField code {font-size:12px}
+  .winRange button,.winSizes button {padding:6px 9px}
+  .winField .seg button {font-size:13px;padding-inline:8px}
+  .winCompare th,.winCompare td {padding:5px 9px;font-size:13px}
+  .winCompare th {height:40px}
+  .winCode pre {font-size:13px;padding:13px}
+}
+@media(max-width:480px) {
+  nav button {font-size:13px;padding:0 1px;gap:2px}
+  nav button svg {display:none}
+}
